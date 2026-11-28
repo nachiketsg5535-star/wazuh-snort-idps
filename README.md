@@ -48,13 +48,14 @@ The host-only network keeps every attack inside the lab. A separate NAT adapter 
 
 ---
 
-## Screenshots from the live demo
+## Screenshots
 
 | | |
 |---|---|
-| ![All agents active](docs/screenshots/01-agents-active.jpg) **Wazuh:** agents 000, 001, 003 Active | ![FIM alert](docs/screenshots/02-wazuh-fim-alert.jpg) **Wazuh FIM:** `demo.txt` added, then modified (old/new hashes) |
-| ![IDS ping and SYN](docs/screenshots/03-snort-ids-ping-syn.jpg) **Snort IDS:** ICMP, portscan, SSH and SYN-scan alerts | ![IDS XMAS](docs/screenshots/04-snort-ids-xmas.jpg) **Snort IDS:** XMAS scan caught by `1000006` + `1228` |
-| ![IPS inline](docs/screenshots/05-snort-ips-inline.jpg) **Snort IPS:** rule set to drop, NFQUEUE, `snort -Q` | ![Ping blocked](docs/screenshots/06-ips-ping-blocked.jpg) **Result:** ping from Kali, 100% packet loss |
+| ![All agents active](docs/screenshots/01-agents-active.jpg) **Wazuh:** agents 000, 001, 003 Active, alerts streaming into `alerts.log` | ![Windows agent running](docs/screenshots/07-windows-agent-running.jpg) **Windows agent:** `WazuhSvc` running from an elevated PowerShell |
+| ![Windows events and ICMP](docs/screenshots/08-windows-events-icmp.jpg) **Wazuh + Snort:** Windows event from `windows-host`; ICMP alerts `[1:1000002]` | ![FIM alert](docs/screenshots/02-wazuh-fim-alert.jpg) **Wazuh FIM (live demo photo):** `demo.txt` added, then modified (old/new hashes) |
+| ![IDS SYN](docs/screenshots/03-snort-ids-ping-syn.jpg) **Snort IDS:** SYN port scan, `[1:1000004]` | ![IDS XMAS](docs/screenshots/04-snort-ids-xmas.jpg) **Snort IDS:** XMAS scan caught by `[1:1000006]` + `[1:1228]` |
+| ![IPS inline](docs/screenshots/05-snort-ips-inline.jpg) **Snort IPS:** nfq DAQ configured to inline, config validated | ![Ping blocked](docs/screenshots/06-ips-ping-blocked.jpg) **Result:** ping from Kali 100% loss (blocked), then 0% after restore |
 
 ---
 
