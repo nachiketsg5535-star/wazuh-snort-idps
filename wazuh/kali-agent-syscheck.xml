@@ -1,0 +1,10 @@
+<!--
+  File Integrity Monitoring block for the Kali agent (ID 001).
+  Add inside <syscheck> in /var/ossec/etc/ossec.conf on Kali, then:
+      sudo systemctl restart wazuh-agent
+
+  realtime      - report changes immediately instead of on the periodic scan
+  check_all     - size, permissions, owner, MD5/SHA1/SHA256, mtime
+  report_changes - include a "What changed" diff for text files
+-->
+<directories realtime="yes" check_all="yes" report_changes="yes">/home/kali/fim-test</directories>

@@ -1,0 +1,26 @@
+# =====================================================================
+#  Custom Snort 2.9 rules - Wazuh-Managed 3-Machine IDPS lab
+#  File: /etc/snort/rules/local.rules
+#  HOME_NET = 192.168.19.0/24 (set in snort.conf)
+# =====================================================================
+
+# --- ICMP -------------------------------------------------------------
+# For IPS mode, change "alert" to "drop" (scripts/ips-on.sh does this).
+alert icmp any any -> $HOME_NET any (msg:"ICMP Echo Request Detected"; itype:8; classtype:icmp-event; sid:1000002; rev:2;)
+
+# --- SSH --------------------------------------------------------------
+alert tcp any any -> $HOME_NET 22 (msg:"SSH Connection Attempt"; flags:S; classtype:attempted-recon; sid:1000003; rev:1;)
+
+# --- Port scans (fire after 20 matching packets from one source in 5 s)
+alert tcp any any -> $HOME_NET any (msg:"Possible TCP SYN Port Scan"; flags:S; detection_filter:track by_src, count 20, seconds 5; classtype:attempted-recon; sid:1000004; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"Possible TCP NULL Scan"; flags:0; detection_filter:track by_src, count 20, seconds 5; classtype:attempted-recon; sid:1000005; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"Possible TCP XMAS Scan"; flags:FPU; detection_filter:track by_src, count 20, seconds 5; classtype:attempted-recon; sid:1000006; rev:1;)
+
+# --- ICMP ping sweep ---------------------------------------------------
+alert icmp any any -> $HOME_NET any (msg:"ICMP Ping Sweep Detected"; itype:8; detection_filter:track by_src, count 3, seconds 2; classtype:attempted-recon; sid:1000007; rev:2;)
+alert icmp any any -> $HOME_NET any (msg:"ICMP Nmap Ping (zero payload)"; itype:8; dsize:0; classtype:attempted-recon; sid:1000008; rev:1;)
+
+# --- sfPortscan preprocessor output ------------------------------------
+# The Ubuntu snort package ships no preproc_rules, so sfPortscan logs
+# nothing until a gid 122 rule exists. This enables the TCP portscan event.
+alert ( msg:"PSNG_TCP_PORTSCAN"; sid:1; gid:122; rev:1; metadata:rule-type preproc; classtype:attempted-recon; )
