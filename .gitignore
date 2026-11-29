@@ -1,0 +1,7 @@
+*.pem
+*.key
+client.keys
+*.pcap
+snort.log.*
+wazuh-install-files.tar
+wazuh-passwords.txt
