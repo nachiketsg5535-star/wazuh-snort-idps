@@ -92,10 +92,10 @@ sudo cp snort/local.rules /etc/snort/rules/local.rules
 sudo snort -T -c /etc/snort/snort.conf          # validate
 
 # 2. IDS mode (alerts only)
-sudo ./scripts/ids-start.sh
+sudo bash scripts/ids-start.sh
 
 # 3. IPS mode (blocks ICMP; Ctrl+C restores everything)
-sudo ./scripts/ips-on.sh
+sudo bash scripts/ips-on.sh
 ```
 
 Full build steps for the Wazuh manager and agents are in [`docs/setup.md`](docs/setup.md).
